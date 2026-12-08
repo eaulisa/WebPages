@@ -1,12 +1,11 @@
 <!DOCTYPE html>
-<html lang="en"><head>
-<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<html lang="en">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Eugenio Aulisa's Personal Home Page</title>
   <meta name="description" content="Website of Eugenio Aulisa, Department of Mathematics and Statistics, Texas Tech University">
   <meta name="keywords" content="Eugenio Aulisa, mathematics, Texas Tech University, FEMuS, finite element, video gallery">
-  <link rel="stylesheet" href="./files/EugenioAulisaCV.css">
 
   <style>
     * {
@@ -15,6 +14,7 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 70px;
     }
 
     body {
@@ -55,14 +55,6 @@
       text-decoration: underline;
     }
 
-    [id]::before {
-      content: "";
-      display: block;
-      height: 70px;
-      margin-top: -70px;
-      visibility: hidden;
-    }
-
     .container {
       max-width: 1200px;
       margin: 0 auto;
@@ -92,6 +84,15 @@
       font-size: 2.1rem;
       font-weight: 700;
       margin: 10px 0 12px;
+    }
+
+    .research {
+      max-width: 65ch;
+      margin: 0 auto 12px;
+    }
+
+    .research-links a + a {
+      margin-left: 1em;
     }
 
     .contact p {
@@ -182,7 +183,7 @@
 
     .column {
       flex: 1 1 calc(50% - 12px);
-      min-width: 280px;
+      min-width: min(280px, 100%);
     }
 
     .video-card,
@@ -220,10 +221,19 @@
     }
 
     video {
+      width: 80%;
       max-width: 100%;
       height: auto;
       display: block;
       margin: 0 auto;
+    }
+
+    .portrait-video {
+      width: 40%;
+    }
+
+    .vein-video {
+      width: 60%;
     }
 
     .spacer {
@@ -242,6 +252,25 @@
       border: 0;
     }
 
+    .skip-link:focus {
+      position: fixed;
+      top: 4px;
+      left: 4px;
+      z-index: 10000;
+      width: auto;
+      height: auto;
+      padding: 8px 12px;
+      clip: auto;
+      background: #fff;
+      color: #111;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
     @media (max-width: 700px) {
       body {
         padding-top: 90px;
@@ -251,9 +280,8 @@
         gap: 14px;
       }
 
-      [id]::before {
-        height: 96px;
-        margin-top: -96px;
+      html {
+        scroll-padding-top: 96px;
       }
 
       .course-links {
@@ -275,8 +303,8 @@
     }
   </style>
 </head>
-<body data-new-gr-c-s-check-loaded="8.937.0" data-gr-ext-installed="">
-  <a class="sr-only" href="#main-content">Skip to main content</a>
+<body>
+  <a class="skip-link sr-only" href="#main-content">Skip to main content</a>
 
   <nav aria-label="Main navigation">
     <a href="#current-teaching">Current Teaching</a>
@@ -285,19 +313,22 @@
     <a href="#cv">CV</a>
   </nav>
 
-  <main id="main-content" class="container">
+  <main id="main-content" class="container" tabindex="-1">
     <section class="center" aria-labelledby="profile-heading">
-      <img class="profile-photo" src="./files//myphoto.jpg" alt="Portrait photograph of Eugenio Aulisa">
+      <img class="profile-photo" src="./files/myphoto.jpg" alt="Portrait photograph of Eugenio Aulisa">
 
       <h1 id="profile-heading" class="name">Eugenio Aulisa</h1>
 
+      <p class="research">I develop finite element methods for multiphase flow and fluid–structure interaction. My group uses FEMuS to simulate how fluid interfaces move and how flowing fluids deform elastic structures.</p>
+      <p class="research-links"><a href="./files/EugenioAulisaCV.pdf#page=6">Publications in my CV</a> <a href="https://github.com/eaulisa/MyFEMuS">MyFEMuS on GitHub</a></p>
+
       <div class="contact">
         <p>Department of Mathematics and Statistics, room 226</p>
-        <p>Broadway and Boston, Texas Tech University</p>
-        <p>Lubbock TX, 70409-1042</p>
+        <p>Texas Tech University, 1108 Memorial Circle</p>
+        <p>Lubbock, TX 79409-1042</p>
         <p>phone: (806) 834-6684</p>
         <p>fax: (806) 742-1112</p>
-        <p>email: eugenio.aulisa@ttu.edu</p>
+        <p>email: <a href="mailto:eugenio.aulisa@ttu.edu">eugenio.aulisa@ttu.edu</a></p>
       </div>
     </section>
 
@@ -316,12 +347,11 @@
       <h2 id="current-teaching-heading" class="section-title">Current Teaching</h2>
 
       <div class="course-block">
-        <h3 class="course-title">CALCULUS III with applications, Fall 2026</h3>
+        <h3 class="course-title">Calculus III with Applications, Fall 2026</h3>
         <div class="course-links">
-          <a href="https://texastech.instructure.com/courses/98447">Honors 01 </a>
-          <a href="https://texastech.instructure.com/courses/97534">Distance 01 </a>
-          <a href="https://webwork.math.ttu.edu/mycourses/index.php">Webwork</a>
-          <a href="https://zoom.us/j/5791285573?pwd=QjdCZUZleC9MSGdxZHJCbERDaUdWdz09#success">Zoom</a>
+          <a href="https://texastech.instructure.com/courses/98447">Honors 01 (Canvas)</a>
+          <a href="https://texastech.instructure.com/courses/97534">Distance 01 (Canvas)</a>
+          <a href="https://webwork.math.ttu.edu/mycourses/index.php">WeBWorK</a>
         </div>
       </div>
     </section>
@@ -330,7 +360,7 @@
 
     <section id="femus-project" class="center" aria-labelledby="femus-heading">
       <h2 id="femus-heading" class="section-title" style="margin-bottom: 8px;">
-        <a class="project-link" href="http://femttu.github.io/">The FEMuS Project</a>
+        <a class="project-link" href="https://femttu.github.io/">The FEMuS Project</a>
       </h2>
       <div class="project-subtitle">Finite Element Multi-Physics Solver</div>
 
@@ -342,27 +372,21 @@
     <section id="video-gallery" class="center" aria-labelledby="video-gallery-heading">
       <h2 id="video-gallery-heading" class="section-title gallery-title">Video Gallery</h2>
 
-
-
-
-
-
       <div class="row">
         <div class="column">
           <div class="video-card">
-            <div class="video-heading" id="video-title-vortex4">
-              Rising Bubble
+            <div class="video-heading" id="video-title-coffee">
+              Sloshing Coffee Cup
               <br>
-              with
-              <span class="plain-collab">S. Baldini, and G. Barbi</span>
+              with G. Barbi and S. Baldini
             </div>
             <figure class="video-container">
-              <video controls="controls" width="80%" aria-labelledby="video-title-vortex4 video-desc-vortex4" preload="metadata">
-                <source src="./files/rb2_3D.mp4" type="video/mp4">
-                Your browser does not support the HTML5 video element.
+              <video controls playsinline width="640" height="480" aria-labelledby="video-title-coffee" aria-describedby="video-desc-coffee" poster="./files/posters/sloshing-coffee-cup.jpg" preload="none">
+                <source src="./files/sloshing-coffee-cup.mp4" type="video/mp4">
+                <a href="./files/sloshing-coffee-cup.mp4">Download the video (MP4)</a>
               </video>
-              <figcaption id="video-desc-vortex4">
-                Stable and accurate solutions at high density and viscosity ratios of the full 3D Turek rising bubble 2 benchmark test
+              <figcaption id="video-desc-coffee">
+                Coffee sloshes from side to side in a tapered cup. Watch the free surface climb the wall and fold back into the liquid.
               </figcaption>
             </figure>
           </div>
@@ -370,48 +394,65 @@
 
         <div class="column">
           <div class="video-card">
-            <div class="video-heading" id="video-title-rti">
-              Phase Inversion Test
+            <div class="video-heading" id="video-title-rising-bubble">
+              Rising Bubble
               <br>
-              with S. Baldini, and G. Barbi
+              with
+              <span class="plain-collab">S. Baldini and G. Barbi</span>
             </div>
             <figure class="video-container">
-              <video controls="controls" width="80%" aria-labelledby="video-title-rti video-desc-rti" preload="metadata">
-                <source src="./files/phaseInversion_3D.mp4" type="video/mp4">
-                Your browser does not support the HTML5 video element.
+              <video controls playsinline width="576" height="640" aria-labelledby="video-title-rising-bubble" aria-describedby="video-desc-rising-bubble" poster="./files/posters/rb2_3D.jpg" preload="none">
+                <source src="./files/rb2_3D.mp4" type="video/mp4">
+                <a href="./files/rb2_3D.mp4">Download the video (MP4)</a>
               </video>
-              <figcaption id="video-desc-rti">
-                Simulation of buoyancy-driven instability with evolving
-fluid structures. The video displays the development of instability
-patterns and mixing behavior caused by density differences in the flow.
+              <figcaption id="video-desc-rising-bubble">
+                Stable and accurate solutions at high density and viscosity ratios of the full 3D Turek rising bubble 2 benchmark test
               </figcaption>
             </figure>
           </div>
         </div>
       </div>
 
-
-
       <div class="row">
         <div class="column">
           <div class="video-card">
-            <div class="video-heading" id="video-title-vortex4">
-              Bubble injection in 3D
+            <div class="video-heading" id="video-title-phase-inversion">
+              Phase Inversion Test
               <br>
-              with
-              <span class="plain-collab">with S. Baldini, G. Barbi, and A. Chierici,</span>
+              with S. Baldini and G. Barbi
             </div>
             <figure class="video-container">
-              <video controls="controls" width="80%" aria-labelledby="video-title-vortex4 video-desc-vortex4" preload="metadata">
-                <source src="./files/3DBubbles.mp4" type="video/mp4">
-                Your browser does not support the HTML5 video element.
+              <video controls playsinline width="576" height="576" aria-labelledby="video-title-phase-inversion" aria-describedby="video-desc-phase-inversion" poster="./files/posters/phaseInversion_3D.jpg" preload="none">
+                <source src="./files/phaseInversion_3D.mp4" type="video/mp4">
+                <a href="./files/phaseInversion_3D.mp4">Download the video (MP4)</a>
               </video>
-              <figcaption id="video-desc-vortex4">
-              <center>Mixed Level-Set/Marker interface tracking semilagrangian scheme with Adaptive Mesh Refinement and MPI </center>
+              <figcaption id="video-desc-phase-inversion">
+                The lighter fluid rises through the denser fluid as the two phases exchange positions in a three-dimensional tank.
               </figcaption>
             </figure>
           </div>
         </div>
+
+        <div class="column">
+          <div class="video-card">
+            <div class="video-heading" id="video-title-bubble-injection">
+              Bubble injection in 3D
+              <br>
+              with
+              <span class="plain-collab">S. Baldini, G. Barbi, and A. Chierici</span>
+            </div>
+            <figure class="video-container">
+              <video controls playsinline width="1024" height="576" aria-labelledby="video-title-bubble-injection" aria-describedby="video-desc-bubble-injection" poster="./files/posters/3DBubbles.jpg" preload="none">
+                <source src="./files/3DBubbles.mp4" type="video/mp4">
+                <a href="./files/3DBubbles.mp4">Download the video (MP4)</a>
+              </video>
+              <figcaption id="video-desc-bubble-injection">
+                A semi-Lagrangian scheme tracks rising bubbles in three dimensions using a level set and markers, with adaptive mesh refinement and MPI.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
 
       <div class="row">
         <div class="column">
@@ -423,9 +464,9 @@ patterns and mixing behavior caused by density differences in the flow.
               <span class="plain-collab">A. Chierici and G. Barbi</span>
             </div>
             <figure class="video-container">
-              <video controls="controls" width="80%" aria-labelledby="video-title-vortex4 video-desc-vortex4" preload="metadata">
+              <video controls playsinline width="1688" height="1640" aria-labelledby="video-title-vortex4" aria-describedby="video-desc-vortex4" poster="./files/posters/vortex4.jpg" preload="none">
                 <source src="./files/vortex4.mp4" type="video/mp4">
-                Your browser does not support the HTML5 video element.
+                <a href="./files/vortex4.mp4">Download the video (MP4)</a>
               </video>
               <figcaption id="video-desc-vortex4">
                 Interface-tracking benchmark for a single-vortex flow up
@@ -439,19 +480,17 @@ patterns and mixing behavior caused by density differences in the flow.
         <div class="column">
           <div class="video-card">
             <div class="video-heading" id="video-title-rti">
-              Rayleigh-Bernard Instability
+              Rayleigh–Taylor Instability
               <br>
               with A. Chierici, G. Barbi, and H. Don-Gammanpila
             </div>
             <figure class="video-container">
-              <video controls="controls" width="40%" aria-labelledby="video-title-rti video-desc-rti" preload="metadata">
+              <video controls playsinline class="portrait-video" width="624" height="1532" aria-labelledby="video-title-rti" aria-describedby="video-desc-rti" poster="./files/posters/RTI.jpg" preload="none">
                 <source src="./files/RTI.mp4" type="video/mp4">
-                Your browser does not support the HTML5 video element.
+                <a href="./files/RTI.mp4">Download the video (MP4)</a>
               </video>
               <figcaption id="video-desc-rti">
-                Simulation of buoyancy-driven instability with evolving
-fluid structures. The video displays the development of instability
-patterns and mixing behavior caused by density differences in the flow.
+                The interface between two fluids rolls up as heavier fluid sinks and lighter fluid rises.
               </figcaption>
             </figure>
           </div>
@@ -470,9 +509,9 @@ patterns and mixing behavior caused by density differences in the flow.
               <a class="collab-link" href="https://www.hpc.cineca.it/staff/bn%C3%A0-simone">S. Bna'</a>
             </div>
             <figure class="video-container">
-              <video controls="controls" width="80%" aria-labelledby="video-title-turek3 video-desc-turek3" preload="metadata">
+              <video controls playsinline width="1280" height="720" aria-labelledby="video-title-turek3" aria-describedby="video-desc-turek3" poster="./files/posters/turek3.jpg" preload="none">
                 <source src="./files/turek3.mp4" type="video/mp4">
-                Your browser does not support the HTML5 video element.
+                <a href="./files/turek3.mp4">Download the video (MP4)</a>
               </video>
               <figcaption id="video-desc-turek3">
                 Numerical simulation of the Turek 3 fluid-structure 
@@ -487,7 +526,7 @@ motion and coupled fluid and solid dynamics over time.
 
           <div class="video-card">
             <div class="video-heading" id="video-title-vessel">
-              FSI Vessel Schock Wave
+              FSI Vessel Shock Wave
               <br>
               with
               <a class="collab-link" href="https://www.unibo.it/sitoweb/giorgio.bornia/en">G. Bornia</a>
@@ -495,9 +534,9 @@ motion and coupled fluid and solid dynamics over time.
               <a class="collab-link" href="https://www.hpc.cineca.it/staff/bn%C3%A0-simone">S. Bna'</a>
             </div>
             <figure class="video-container">
-              <video controls="controls" width="80%" aria-labelledby="video-title-vessel video-desc-vessel" preload="metadata">
+              <video controls playsinline width="1280" height="598" aria-labelledby="video-title-vessel" aria-describedby="video-desc-vessel" poster="./files/posters/vessel.jpg" preload="none">
                 <source src="./files/vessel.mp4" type="video/mp4">
-                Your browser does not support the HTML5 video element.
+                <a href="./files/vessel.mp4">Download the video (MP4)</a>
               </video>
               <figcaption id="video-desc-vessel">
                 Fluid-structure interaction simulation of a shock wave 
@@ -518,9 +557,9 @@ induced by the traveling wave.
               <a class="collab-link" href="https://orcid.org/0000-0001-7844-4048">S. Calandrini</a>
             </div>
             <figure class="video-container">
-              <video controls="controls" width="60%" aria-labelledby="video-title-vein video-desc-vein" preload="metadata">
+              <video controls playsinline class="vein-video" width="772" height="1252" aria-labelledby="video-title-vein" aria-describedby="video-desc-vein" poster="./files/posters/vein.jpg" preload="none">
                 <source src="./files/vein.mp4" type="video/mp4">
-                Your browser does not support the HTML5 video element.
+                <a href="./files/vein.mp4">Download the video (MP4)</a>
               </video>
               <figcaption id="video-desc-vein">
                 Simulation of a venous valve in an interacting fluid and
@@ -545,9 +584,9 @@ surrounding fluid response.
               <a class="collab-link" href="https://orcid.org/0000-0001-7844-4048">S. Calandrini</a>
             </div>
             <figure class="video-container">
-              <video controls="controls" width="80%" aria-labelledby="video-title-aneurysm video-desc-aneurysm" preload="metadata">
+              <video controls playsinline width="788" height="820" aria-labelledby="video-title-aneurysm" aria-describedby="video-desc-aneurysm" poster="./files/posters/aneurysm.jpg" preload="none">
                 <source src="./files/aneurysm.mp4" type="video/mp4">
-                Your browser does not support the HTML5 video element.
+                <a href="./files/aneurysm.mp4">Download the video (MP4)</a>
               </video>
               <figcaption id="video-desc-aneurysm">
                 Fluid-structure interaction simulation in an aneurysm 
@@ -570,9 +609,9 @@ localized dilated region.
               <a class="collab-link" href="https://orcid.org/0000-0001-7844-4048">S. Calandrini</a>
             </div>
             <figure class="video-container">
-              <video controls="controls" width="80%" aria-labelledby="video-title-artery video-desc-artery" preload="metadata">
+              <video controls playsinline width="1480" height="820" aria-labelledby="video-title-artery" aria-describedby="video-desc-artery" poster="./files/posters/artery.jpg" preload="none">
                 <source src="./files/artery.mp4" type="video/mp4">
-                Your browser does not support the HTML5 video element.
+                <a href="./files/artery.mp4">Download the video (MP4)</a>
               </video>
               <figcaption id="video-desc-artery">
                 Simulation of magnetic particle transport in a 
@@ -595,9 +634,9 @@ arterial walls deform under the flow.
               <a class="collab-link" href="https://agrubertx.github.io/">A. Gruber</a>
             </div>
             <figure class="video-container">
-              <video controls="controls" width="80%" aria-labelledby="video-title-knot23 video-desc-knot23" preload="metadata">
+              <video controls playsinline width="1120" height="964" aria-labelledby="video-title-knot23" aria-describedby="video-desc-knot23" poster="./files/posters/knotT.jpg" preload="none">
                 <source src="./files/knotT.mp4" type="video/mp4">
-                Your browser does not support the HTML5 video element.
+                <a href="./files/knotT.mp4">Download the video (MP4)</a>
               </video>
               <figcaption id="video-desc-knot23">
                 Geometric evolution of a (2,3) torus knot under an 
@@ -618,9 +657,9 @@ during the flow.
               <a class="collab-link" href="https://agrubertx.github.io/">A. Gruber</a>
             </div>
             <figure class="video-container">
-              <video controls="controls" width="80%" aria-labelledby="video-title-knot43 video-desc-knot43" preload="metadata">
+              <video controls playsinline width="1236" height="720" aria-labelledby="video-title-knot43" aria-describedby="video-desc-knot43" poster="./files/posters/superknotT.jpg" preload="none">
                 <source src="./files/superknotT.mp4" type="video/mp4">
-                Your browser does not support the HTML5 video element.
+                <a href="./files/superknotT.mp4">Download the video (MP4)</a>
               </video>
               <figcaption id="video-desc-knot43">
                 Geometric evolution of a (4,3) torus knot under an 
@@ -643,9 +682,9 @@ retained.
               <a class="collab-link" href="https://agrubertx.github.io/">A. Gruber</a>
             </div>
             <figure class="video-container">
-              <video controls="controls" width="80%" aria-labelledby="video-title-cow video-desc-cow" preload="metadata">
+              <video controls playsinline width="1280" height="720" aria-labelledby="video-title-cow" aria-describedby="video-desc-cow" poster="./files/posters/areaprescow.jpg" preload="none">
                 <source src="./files/areaprescow.mp4" type="video/mp4">
-                Your browser does not support the HTML5 video element.
+                <a href="./files/areaprescow.mp4">Download the video (MP4)</a>
               </video>
               <figcaption id="video-desc-cow">
                 Surface evolution of a cow-shaped geometry under 
@@ -665,9 +704,9 @@ area-preserving Willmore flow. The animation shows progressive smoothing
               <a class="collab-link" href="https://agrubertx.github.io/">A. Gruber</a>
             </div>
             <figure class="video-container">
-              <video controls="controls" width="80%" aria-labelledby="video-title-rabbitdog-av video-desc-rabbitdog-av" preload="metadata">
+              <video controls playsinline width="1280" height="720" aria-labelledby="video-title-rabbitdog-av" aria-describedby="video-desc-rabbitdog-av" poster="./files/posters/dogtodisk.jpg" preload="none">
                 <source src="./files/dogtodisk.mp4" type="video/mp4">
-                Your browser does not support the HTML5 video element.
+                <a href="./files/dogtodisk.mp4">Download the video (MP4)</a>
               </video>
               <figcaption id="video-desc-rabbitdog-av">
                 Evolution of a rabbit-dog shape under a Willmore flow 
@@ -690,9 +729,9 @@ measures.
               <a class="collab-link" href="https://agrubertx.github.io/">A. Gruber</a>
             </div>
             <figure class="video-container">
-              <video controls="controls" width="80%" aria-labelledby="video-title-moai video-desc-moai" preload="metadata">
+              <video controls playsinline width="1832" height="992" aria-labelledby="video-title-moai" aria-describedby="video-desc-moai" poster="./files/posters/MCF_statue.jpg" preload="none">
                 <source src="./files/MCF_statue.mp4" type="video/mp4">
-                Your browser does not support the HTML5 video element.
+                <a href="./files/MCF_statue.mp4">Download the video (MP4)</a>
               </video>
               <figcaption id="video-desc-moai">
                 Volume-preserving mean curvature flow applied to a moai 
@@ -712,9 +751,9 @@ statue while preserving overall enclosed volume.
               <a class="collab-link" href="https://agrubertx.github.io/">A. Gruber</a>
             </div>
             <figure class="video-container">
-              <video controls="controls" width="80%" aria-labelledby="video-title-rabbitdog-v video-desc-rabbitdog-v" preload="metadata">
+              <video controls playsinline width="1576" height="996" aria-labelledby="video-title-rabbitdog-v" aria-describedby="video-desc-rabbitdog-v" poster="./files/posters/dogtoballV.jpg" preload="none">
                 <source src="./files/dogtoballV.mp4" type="video/mp4">
-                Your browser does not support the HTML5 video element.
+                <a href="./files/dogtoballV.mp4">Download the video (MP4)</a>
               </video>
               <figcaption id="video-desc-rabbitdog-v">
                 Rabbit-dog geometry evolving under a volume-preserving 
@@ -725,8 +764,6 @@ smoother configuration while maintaining enclosed volume.
           </div>
         </div>
       </div>
-
-
 
       <div class="row">
         <div class="video-wide" style="width: 100%;">
@@ -741,9 +778,9 @@ solution (on the left) through a velocity boundary control tangential to
             <span class="plain-collab">A. Chierici and D. Gilliam</span>
           </div>
           <figure class="video-container">
-            <video controls="controls" width="80%" aria-labelledby="video-title-oseen video-desc-oseen" preload="metadata">
+            <video controls playsinline width="2650" height="1086" aria-labelledby="video-title-oseen" aria-describedby="video-desc-oseen" poster="./files/posters/oseen.jpg" preload="none">
               <source src="./files/oseen.mp4" type="video/mp4">
-              Your browser does not support the HTML5 video element.
+              <a href="./files/oseen.mp4">Download the video (MP4)</a>
             </video>
             <figcaption id="video-desc-oseen">
               Time-dependent optimal control example for the 
@@ -756,15 +793,9 @@ target through tangential boundary velocity control.
       </div>
     </section>
 
-
-
-
-
-
-
-
     <hr class="section-divider">
   </main>
 
 
-</body><grammarly-desktop-integration data-grammarly-shadow-root="true"></grammarly-desktop-integration></html>
+</body>
+</html>
